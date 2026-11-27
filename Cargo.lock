@@ -159,26 +159,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "bevy_ecs_enum_filter"
-version = "0.20.0"
-dependencies = [
- "bevy",
- "bevy_ecs",
- "bevy_ecs_enum_filter_derive",
-]
-
-[[package]]
-name = "bevy_ecs_enum_filter_derive"
-version = "0.1.0"
-dependencies = [
- "convert_case 0.6.0",
- "proc-macro-crate",
- "proc-macro2",
- "quote",
- "syn",
-]
-
-[[package]]
 name = "bevy_ecs_macro_logic"
 version = "0.20.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -198,6 +178,26 @@ checksum = "2e50a452e8705504c04f80d359be23bcae829053ef58fdd17572d509a1f460b8"
 dependencies = [
  "bevy_ecs_macro_logic",
  "bevy_macro_utils",
+ "proc-macro2",
+ "quote",
+ "syn",
+]
+
+[[package]]
+name = "bevy_enum_component"
+version = "0.20.0"
+dependencies = [
+ "bevy",
+ "bevy_ecs",
+ "bevy_enum_component_derive",
+]
+
+[[package]]
+name = "bevy_enum_component_derive"
+version = "0.1.0"
+dependencies = [
+ "convert_case 0.6.0",
+ "proc-macro-crate",
  "proc-macro2",
  "quote",
  "syn",
