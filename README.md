@@ -1,4 +1,4 @@
-# bevy_ecs_enum_filter
+# bevy_enum_component
 
 Cloned [forked](https://github.com/mikkelens/bevy_enum_filter) from [bevy_enum_filter](https://github.com/MrGVSV/bevy_enum_filter) by [MrGVSV](https://github.com/MrGVSV) and edited.
 
@@ -13,11 +13,11 @@ The license complies with the original crate.
 ## using with only bevy_ecs crate 
 ```toml
 [dependencies]
-bevy_ecs_enum_filter = { git = "https://github.com/Kyoutoza/bevy_ecs_enum_filter", branch = "0.17" }
+bevy_enum_component = { git = "https://github.com/Kyoutoza/bevy_enum_component", branch = "0.17" }
 ```
 
 ```rust
-use bevy_ecs_enum_filter::prelude::*;
+use bevy_enum_component::prelude::*;
 use bevy_ecs::prelude::*;
 
 fn main() {
@@ -66,14 +66,14 @@ fn main() {
 ## using bevy crate 
 ```toml
 [dependencies]
-bevy_ecs_enum_filter = { git = "https://github.com/Kyoutoza/bevy_ecs_enum_filter", branch = "0.17", features = [
+bevy_enum_component = { git = "https://github.com/Kyoutoza/bevy_enum_component", branch = "0.17", features = [
   "bevy",
 ] }
 ```
 
 ## Bevy Compatibility
 
-| bevy   | bevy_ecs_enum_filter |
+| bevy   | bevy_enum_component |
 | :----- | -------------------- |
 | 0.17.x | 0.17.0 (main branch)          |
 | 0.16.x | 0.16.6 ("0.16" branch)          |

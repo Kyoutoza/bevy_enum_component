@@ -1,10 +1,10 @@
 use convert_case::{Case, Casing};
 use proc_macro::TokenStream;
+use proc_macro_crate::{FoundCrate, crate_name};
 use proc_macro2::Ident;
-use proc_macro_crate::{crate_name, FoundCrate};
 use quote::{format_ident, quote};
 use syn::{
-    parse_macro_input, punctuated::Punctuated, spanned::Spanned, Data, DeriveInput, Pat, Path, PathSegment, Token,
+    Data, DeriveInput, Pat, Path, PathSegment, Token, parse_macro_input, punctuated::Punctuated, spanned::Spanned,
 };
 
 /// Derive the `EnumComponent` trait on the given enum.
@@ -50,7 +50,7 @@ pub fn derive_enum_component(item: TokenStream) -> TokenStream {
     };
 
     let mod_ident = get_mod_ident(ident);
-    let bevy_ecs_enum_filter = get_crate("bevy_ecs_enum_filter");
+    let bevy_enum_component = get_crate("bevy_enum_component");
     #[cfg(not(feature = "ambiguous_import"))]
     let bevy = {
         #[cfg(not(feature = "bevy"))]
@@ -82,7 +82,7 @@ Check for typos"#,
                         ),
                     )
                     .into_compile_error()
-                    .into()
+                    .into();
                 }
                 None => list,
             }
@@ -342,7 +342,7 @@ Check for typos"#,
     {
         TokenStream::from(quote! {
             #impl_component
-            impl #impl_generics #bevy_ecs_enum_filter::EnumComponent for #ident #ty_generics #where_clause {}
+            impl #impl_generics #bevy_enum_component::EnumComponent for #ident #ty_generics #where_clause {}
 
             #[doc = #mod_doc]
             #[doc(hidden)]
@@ -363,7 +363,7 @@ Check for typos"#,
     {
         TokenStream::from(quote! {
             #impl_component
-            impl #impl_generics #bevy_ecs_enum_filter::EnumComponent for #ident #ty_generics #where_clause {}
+            impl #impl_generics #bevy_enum_component::EnumComponent for #ident #ty_generics #where_clause {}
 
             #[doc = #mod_doc]
             #[doc(hidden)]
