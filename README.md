@@ -4,7 +4,7 @@ Enable filtering by enum variant in Bevy queries.
 Use derive macro ```EnumComponent``` instead of bevy's ```Component``` macro.  
 
 Based on [bevy_enum_filter](https://github.com/MrGVSV/bevy_enum_filter) by [MrGVSV](https://github.com/MrGVSV).  
-[The MIT License](https://github.com/Kyoutoza/bevy_enum_component/blob/main/LICENCE) complies with [bevy_enum_filter](https://github.com/MrGVSV/bevy_enum_filter).  
+[The MIT License](https://github.com/Kyoutoza/bevy_enum_component/blob/main/LICENSE) complies with [bevy_enum_filter](https://github.com/MrGVSV/bevy_enum_filter).  
 
 
 ## using with bevy_ecs crate, instead of bevy crate
