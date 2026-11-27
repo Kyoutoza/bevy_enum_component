@@ -50,7 +50,7 @@ pub fn derive_enum_component(item: TokenStream) -> TokenStream {
     };
 
     let mod_ident = get_mod_ident(ident);
-    let bevy_ecs_enum_filter = get_crate("bevy_ecs_enum_filter");
+    let bevy_enum_component = get_crate("bevy_enum_component");
     #[cfg(not(feature = "ambiguous_import"))]
     let bevy = {
         #[cfg(not(feature = "bevy"))]
@@ -342,7 +342,7 @@ Check for typos"#,
     {
         TokenStream::from(quote! {
             #impl_component
-            impl #impl_generics #bevy_ecs_enum_filter::EnumComponent for #ident #ty_generics #where_clause {}
+            impl #impl_generics #bevy_enum_component::EnumComponent for #ident #ty_generics #where_clause {}
 
             #[doc = #mod_doc]
             #[doc(hidden)]
@@ -363,7 +363,7 @@ Check for typos"#,
     {
         TokenStream::from(quote! {
             #impl_component
-            impl #impl_generics #bevy_ecs_enum_filter::EnumComponent for #ident #ty_generics #where_clause {}
+            impl #impl_generics #bevy_enum_component::EnumComponent for #ident #ty_generics #where_clause {}
 
             #[doc = #mod_doc]
             #[doc(hidden)]

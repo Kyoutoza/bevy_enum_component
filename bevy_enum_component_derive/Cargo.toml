@@ -1,5 +1,5 @@
 [package]
-name = "bevy_ecs_enum_filter_derive"
+name = "bevy_enum_component_derive"
 version = "0.1.0"
 edition = "2021"
 
