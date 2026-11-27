@@ -1,16 +1,13 @@
 # bevy_enum_component
 
-Cloned [forked](https://github.com/mikkelens/bevy_enum_filter) from [bevy_enum_filter](https://github.com/MrGVSV/bevy_enum_filter) by [MrGVSV](https://github.com/MrGVSV) and edited.
+Enable filtering by enum variant in Bevy queries.  
+Use derive macro ```EnumComponent``` instead of bevy's ```Component``` macro.  
 
-Enum marker check by systems was abolished.  
-Instead, ComponentHooks is used for it.
+Based on [bevy_enum_filter](https://github.com/MrGVSV/bevy_enum_filter) by [MrGVSV](https://github.com/MrGVSV).  
+[The MIT License](https://github.com/Kyoutoza/bevy_enum_component/blob/main/LICENSE) complies with [bevy_enum_filter](https://github.com/MrGVSV/bevy_enum_filter).  
 
-Derive macro name was changed from ```EnumFilter``` to ```EnumComponent```.  
-Use EnumComponent macro instead of bevy's Component macro.
 
-The license complies with the original crate.
-
-## using with only bevy_ecs crate 
+## using with bevy_ecs crate, instead of bevy crate
 ```toml
 [dependencies]
 bevy_enum_component = { git = "https://github.com/Kyoutoza/bevy_enum_component", branch = "0.20" }
@@ -71,6 +68,21 @@ bevy_enum_component = { git = "https://github.com/Kyoutoza/bevy_enum_component",
 ] }
 ```
 
+## using with custom bundle crate
+```toml
+[dependencies]
+bevy_enum_component = { git = "https://github.com/Kyoutoza/bevy_enum_component", branch = "0.20", features = [
+  "ambiguous_import",
+] }
+```
+```rust
+/// require to use these type from your custom crate
+pub use bevy_custom::prelude::bevy_ecs::{
+        component::{Mutable, StorageType},
+        lifecycle::{ComponentHook, HookContext},
+    };
+```
+
 ## Bevy Compatibility
 
 | bevy   | bevy_enum_component |
@@ -79,5 +91,3 @@ bevy_enum_component = { git = "https://github.com/Kyoutoza/bevy_enum_component",
 | 0.19.x | 0.19.0 ("0.19" branch)          |
 | 0.18.x | 0.18.0 ("0.18" branch)          |
 | 0.17.x | 0.17.0 ("0.17" branch)          |
-| 0.16.x | 0.16.6 ("0.16" branch)          |
-| 0.15.x | 0.1.0 ("0.15" branch)          |
