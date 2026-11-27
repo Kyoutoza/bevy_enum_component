@@ -3,7 +3,7 @@
 Enable filtering by enum variant in Bevy queries.  
 Use derive macro ```EnumComponent``` instead of bevy's ```Component``` macro.  
 
-Based on [bevy_enum_filter](https://github.com/MrGVSV/bevy_enum_filter) by [MrGVSV](https://github.com/MrGVSV).
+Based on [bevy_enum_filter](https://github.com/MrGVSV/bevy_enum_filter) by [MrGVSV](https://github.com/MrGVSV).  
 [The MIT License](https://github.com/Kyoutoza/bevy_enum_component/blob/main/LICENCE) complies with [bevy_enum_filter](https://github.com/MrGVSV/bevy_enum_filter).  
 
 
@@ -91,5 +91,3 @@ pub use bevy_custom::prelude::bevy_ecs::{
 | 0.19.x | 0.19.0 ("0.19" branch)          |
 | 0.18.x | 0.18.0 ("0.18" branch)          |
 | 0.17.x | 0.17.0 ("0.17" branch)          |
-| 0.16.x | 0.16.6 ("0.16" branch)          |
-| 0.15.x | 0.1.0 ("0.15" branch)          |
